@@ -1,0 +1,2 @@
+class InappropirateUsernameError(Exception):
+    pass
