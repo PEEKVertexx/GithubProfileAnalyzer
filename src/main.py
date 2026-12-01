@@ -57,7 +57,11 @@ def main() -> None:
 
         # Printing important information
         for key, value in user_data.important_user_data.items():
-            print(f"{key}: {value}")
+            if not isinstance(value, dict):
+                print(f"{key}: {value}")
+            else:
+                for key2, value2 in value.items():
+                    print(f"{key2}: {value2}")
     except UserNotFoundError:
         print("Your requested user doesn't exist!")
 
