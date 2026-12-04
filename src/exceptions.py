@@ -3,3 +3,9 @@ class InappropirateUsernameError(Exception):
 
 class UserNotFoundError(Exception):
     pass
+
+class ReportAlreadyExistsError(Exception):
+    pass
+
+class TemplateNotFoundError(Exception):
+    pass
