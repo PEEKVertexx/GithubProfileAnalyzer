@@ -87,15 +87,11 @@ class RequestUserData:
         "location": self.location,
         "avatar": self.avatar,
         "joined_date": self.joined_date,
-        "profile_stats": {
-            "public_repos": self.public_repos,
-            "followers": self.followers,
-            "following": self.following
-        },
-        "repo_data": {
-            "most_starred_repository": self.most_starred_repository,
-            "total_forks": self.total_forks,
-            "total_stars": self.total_stars,
-            "most_used_programming_language": self.most_used_programming_language
-        }
+        "public_repos": self.public_repos,
+        "followers": self.followers,
+        "following": self.following,
+        "most_starred_repository": self.most_starred_repository,
+        "total_forks": self.total_forks,
+        "total_stars": self.total_stars,
+        "most_used_programming_language": self.most_used_programming_language
     }
