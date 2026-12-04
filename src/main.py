@@ -1,5 +1,6 @@
 from exceptions import InappropirateUsernameError, UserNotFoundError
 import api
+from report_generator import Report
 
 def get_github_username() -> str:
     """This function recieves a github username and checks if the recieved username meets the rules. The rules are:
@@ -54,14 +55,10 @@ def get_github_username() -> str:
 def main() -> None:
     try:
         user_data = api.RequestUserData(get_github_username())
-
-        # Printing important information
-        for key, value in user_data.important_user_data.items():
-            if not isinstance(value, dict):
-                print(f"{key}: {value}")
-            else:
-                for key2, value2 in value.items():
-                    print(f"{key2}: {value2}")
+        report = Report(user_data)
+        report.print_report()
+        report.save_report()
+        print(f"\nUser data's report saved successfully in html at \"{report.report_path + user_data.username.lower() + ".html"}\"")
     except UserNotFoundError:
         print("Your requested user doesn't exist!")
 
